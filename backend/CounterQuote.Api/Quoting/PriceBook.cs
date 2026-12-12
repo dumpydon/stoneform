@@ -1,12 +1,9 @@
-using CounterQuote.Api.Data;
-using Microsoft.EntityFrameworkCore;
-
 namespace CounterQuote.Api.Quoting;
 
 public sealed record RateItem(string Id, string Name, string Group, string Unit, decimal Rate, string? Family = null);
 public sealed record PriceBookUpdate(Dictionary<string, decimal> Rates);
 
-public static class PriceBook
+public static partial class PriceBook
 {
     // Illustrative USD prices informed by U.S. retail and fabrication rate sheets.
     public static readonly IReadOnlyList<RateItem> Defaults = [
@@ -37,9 +34,6 @@ public static class PriceBook
 
     public static IReadOnlyList<RateItem> Apply(IReadOnlyDictionary<string, decimal> rates) =>
         Defaults.Select(item => rates.TryGetValue(item.Id, out decimal rate) ? item with { Rate = rate } : item).ToArray();
-
-    public static async Task<IReadOnlyList<RateItem>> Read(AppDbContext db, CancellationToken cancellationToken = default) =>
-        Apply(await db.Rates.AsNoTracking().ToDictionaryAsync(rate => rate.Id, rate => rate.Amount, cancellationToken));
 
     public static string? Validate(IReadOnlyDictionary<string, decimal>? rates)
     {

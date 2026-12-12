@@ -22,7 +22,7 @@ export function SettingsPage() {
   return <main className="page-width subpage settings-page">
     <Link className="subtle-link" to={back} state={{ quoteView: navigation?.quoteView }}>{back === '/' ? 'Studio' : 'Back to quote'}</Link>
     <div className="subpage-heading">
-      <div><h1>Price book</h1><p>Set the USD rates used by this studio’s estimates.</p></div>
+      <div><h1>Price book</h1><p>Set the USD rates used by this studio’s estimates.{import.meta.env.MODE === 'hosted' && ' Rate changes apply to this browser.'}</p></div>
       <BookOpen className="settings-heading-icon" size={30} />
     </div>
     {isPending && <p role="status" className="muted">Loading rates…</p>}

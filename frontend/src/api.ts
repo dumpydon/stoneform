@@ -11,6 +11,10 @@ export interface Job {
 export type NewJob = Pick<Job, 'customerName' | 'material'> & { design?: Design };
 
 async function request<T>(path: string, method = 'GET', body?: unknown, signal?: AbortSignal): Promise<T> {
+  if (import.meta.env.MODE === 'hosted') {
+    const { hostedRequest } = await import('./hosted');
+    return await hostedRequest(path, method, body, signal) as T;
+  }
   const response = await fetch(path, {
     method,
     headers: body ? { 'Content-Type': 'application/json' } : undefined,

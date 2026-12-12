@@ -10,7 +10,7 @@ import { PrintQuoteButton } from '../print/PrintQuoteButton';
 export function JobsPage() {
   const { data: jobs, error, isPending } = useQuery({ queryKey: ['jobs'], queryFn: getJobs });
   return <main className="page-width subpage">
-    <div className="subpage-heading"><div><h1>Saved quotes</h1><p>Open a customer job to revisit its countertop plan and estimate.</p></div>
+    <div className="subpage-heading"><div><h1>Saved quotes</h1><p>Open a customer job to revisit its countertop plan and estimate.{import.meta.env.MODE === 'hosted' && ' Quotes are saved in this browser.'}</p></div>
       <Link to="/jobs/new" className="button primary"><Plus size={18} /> New quote</Link>
     </div>
     {isPending && <p className="muted" role="status">Loading jobs…</p>}

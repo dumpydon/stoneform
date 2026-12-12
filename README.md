@@ -1,4 +1,27 @@
-# Draw a counter, quote a counter
+# StoneForm
+
+[Open the live studio](https://stoneform.dumpydon.workers.dev/) · [Try a sample kitchen](https://stoneform.dumpydon.workers.dev/jobs/new?sample=1)
+
+Draw a measured countertop, compare stone and edge prices, plan slab cuts, and print a two-page estimate with 3D views and a blueprint.
+
+![StoneForm plan and estimate](screenshots/01-countertop-plan.jpg)
+
+## Hosted demo
+
+The Cloudflare Worker serves the frontend and a WebAssembly build of the same C# quote calculator used by the local API. Saved designs and price overrides live in IndexedDB for each browser profile. Clearing site data removes those records. The local development setup below uses ASP.NET Core and SQLite.
+
+To redeploy from the repository root, use the .NET 8 SDK, Node 24.22+, and an authenticated Cloudflare CLI (cf 1.1.0).
+
+```sh
+dotnet workload install wasm-tools
+npm --prefix frontend ci
+sh hosted/build.sh
+cf deploy frontend/dist
+```
+
+## Original assignment
+
+### Draw a counter, quote a counter
 
 Build a tool a countertop shop could use to **draw a counter and see its price**.
 
