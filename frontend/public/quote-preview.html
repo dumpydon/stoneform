@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StoneForm / Preparing quote PDF</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;height:100dvh;display:flex;flex-direction:column;color:#202c25;background:#f6f5f0;font:15px system-ui,sans-serif}
+    header{min-height:58px;padding:10px clamp(14px,3vw,38px);display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:#fdfcf8;border-bottom:1px solid #d8dfd5}
+    h1{margin:0;font-size:17px;line-height:1.2}
+    nav{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+    a{color:#294436;text-underline-offset:3px;font-size:13px}
+    a[download]{padding:8px 12px;font-weight:700;background:#294436;color:white;border-radius:7px;text-decoration:none}
+    main{min-height:0;flex:1;display:flex;flex-direction:column}
+    p{margin:22px clamp(14px,3vw,38px)}
+    iframe{display:block;border:0;flex:1;width:100%;min-height:0}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>StoneForm / Quote PDF</h1>
+    <nav aria-label="PDF actions"></nav>
+  </header>
+  <main><p role="status">Preparing the estimate, showroom images and measured plan…</p></main>
+  <script>
+    const origin = window.location.origin;
+    const source = window.opener;
+    const main = document.querySelector('main');
+    const status = main.querySelector('p');
+    if (!source) status.textContent = 'Open Print quote in StoneForm to prepare a report.';
+    else {
+      function receive(event) {
+        if (event.source !== source || event.origin !== origin || event.data?.type !== 'stoneform:quote-pdf') return;
+        const report = event.data;
+        window.removeEventListener('message', receive);
+        window.opener = null;
+        if (report.error) {
+          status.textContent = report.error;
+          status.setAttribute('role', 'alert');
+          return;
+        }
+        if (typeof report.url !== 'string' || !report.url.startsWith('blob:' + origin + '/')) return;
+        document.title = 'StoneForm / ' + report.code;
+        document.querySelector('h1').textContent = document.title;
+        const open = document.createElement('a');
+        open.href = report.url;
+        open.textContent = 'Open PDF';
+        const download = document.createElement('a');
+        download.href = report.url;
+        download.download = report.filename;
+        download.textContent = 'Download PDF';
+        const viewer = document.createElement('iframe');
+        viewer.title = 'Two-page countertop quote PDF';
+        viewer.src = report.url + '#toolbar=1';
+        document.querySelector('nav').append(open, download);
+        main.replaceChildren(viewer);
+      }
+      window.addEventListener('message', receive);
+      source.postMessage({type:'stoneform:quote-preview-ready'}, origin);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+bin/
+obj/
+node_modules/
+dist/
+TestResults/
+data/*
+!data/.gitkeep
+.env
+.vs/
+.idea/
+*.user
+*.zip
+
+.DS_Store
+.cloudflare/
+.dev.vars*
+.env.*

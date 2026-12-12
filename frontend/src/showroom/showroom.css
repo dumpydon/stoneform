@@ -1,0 +1,78 @@
+.showroom-viewport { position: relative; overflow: hidden; background: #d7cebb; height: clamp(370px, 67cqw, 590px); min-width: 0; isolation: isolate; }
+.showroom-viewport:fullscreen, .showroom-viewport.is-expanded { width: 100%; height: 100dvh; max-height: none; }
+.stage:has(.showroom-viewport.is-expanded) { container-type: normal; overflow: visible; }
+.showroom-viewport.is-expanded { position: fixed; inset: 0; z-index: 100; }
+
+.showroom-canvas { position: absolute; inset: 0; cursor: grab; touch-action: none; }
+.showroom-canvas[data-dragging=true] { cursor: grabbing; }
+.showroom-canvas:focus-visible { outline: 2px solid #9a6d45; outline-offset: -2px; }
+.showroom-canvas canvas { display: block; width: 100%; height: 100%; }
+.showroom-tools, .showroom-footer { position: absolute; display: flex; align-items: flex-start; gap: 7px; justify-content: space-between; inset-inline: 11px; pointer-events: none; }
+.showroom-tools { top: 11px; }
+.showroom-footer { bottom: 11px; align-items: flex-end; flex-wrap: wrap; }
+.showroom-viewport:is(:fullscreen, .is-expanded) :is(.showroom-tools, .showroom-footer) { inset-inline: clamp(12px, 2vw, 28px); }
+.showroom-viewport:is(:fullscreen, .is-expanded) .showroom-tools { top: clamp(13px, 2vh, 24px); }
+.showroom-viewport:is(:fullscreen, .is-expanded) .showroom-footer { bottom: clamp(13px, 2vh, 24px); }
+
+.camera-controls, .showroom-tools-right, .placement-controls, .touch-movement { pointer-events: auto; }
+.camera-controls, .placement-controls { backdrop-filter: blur(12px); border: 1px solid #cec7b8; background: #fffcf4f2; border-radius: 9px; box-shadow: 0 2px 10px #27312532; }
+.camera-controls { display: flex; flex-wrap: wrap; gap: 3px; padding: 4px; width: fit-content; min-width: 0; }
+.camera-controls button, .placement-options button { border: 1px solid transparent; background: transparent; border-radius: 5px; display: flex; gap: 5px; align-items: center; padding: 5px 8px; font-size: 12px; color: #425246; font-weight: 770; min-height: 31px; white-space: nowrap; }
+.camera-controls button[aria-pressed=true], .camera-controls button:hover, .placement-options button:hover { background: #e5ebe1; border-color: #d5e0d1; }
+.camera-controls .reset-camera { margin-inline-start: 1px; padding-inline: 6px; border-left-color: #e1e3d8; }
+.showroom-tools-right { display: flex; flex-shrink: 0; align-items: flex-start; gap: 8px; }
+.fullscreen-button { display: flex; gap: 6px; align-items: center; min-height: 40px; padding: 6px 9px; border: 1px solid #c9cfc0; border-radius: 8px; color: var(--green); background: #fffff7f5; box-shadow: 0 2px 9px #1f270f22; font-size: 12px; font-weight: 820; white-space: nowrap; }
+.fullscreen-button:hover { background: #e5ece1; }
+.expanded-estimate { display: flex; align-items: center; gap: 9px; min-height: 40px; background: #20372af1; color: #fff8ee; font-size: 13px; padding: 7px 11px; border-radius: 8px; box-shadow: 0 2px 9px #18241746; font-variant-numeric: tabular-nums; }
+.expanded-estimate strong { font-size: 15px; }
+
+.placement-controls { margin-left: auto; padding: 5px; max-width: 100%; }
+.placement-label { display: flex; gap: 5px; align-items: center; padding: 2px 5px 3px; color: #43584a; font-size: 12px; font-weight: 820; }
+.placement-options { display: flex; flex-wrap: wrap; gap: 3px; }
+.placement-options button[aria-pressed=true] { color: #fffdf4; background: #2d4a39; border-color: #2d4a39; }
+.camera-help { display: flex; align-items: center; gap: 4px; padding: 6px 8px; color: #f9f8ed; background: #25362bef; border-radius: 6px; font-size: 12px; font-weight: 680; }
+.camera-help > span { height: 12px; width: 1px; background: #fffc; margin-inline: 3px; }
+.camera-help kbd { padding: 0 3px; border: 1px solid #c4d1c7a8; border-radius: 3px; font: 650 10px/15px 'DM Sans Variable', sans-serif; }
+.touch-movement { display: none; }
+
+.webgl-unavailable { background: #edf1e7; }
+.showroom-error { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 8px; text-align: center; padding: 18px; color: #3a5646; }
+.showroom-error span { font-size: 14px; }
+@container (max-width: 720px) {
+  .showroom-viewport:not(:fullscreen, .is-expanded) .fullscreen-button span { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@container (max-width: 560px) {
+  .showroom-viewport:not(:fullscreen, .is-expanded) .camera-controls button { padding-inline: 8px; }
+  .showroom-viewport:not(:fullscreen, .is-expanded) .camera-controls button[aria-pressed=false] span { display: none; }
+  .showroom-viewport:not(:fullscreen, .is-expanded) .camera-help { font-size: 11px; }
+}
+@media(pointer: coarse) {
+  .camera-help { display: none; }
+  .touch-movement { display: grid; grid-template-columns: repeat(3, 34px); gap: 3px; }
+  .touch-movement button { height: 34px; background: #24382bef; color: #fff9ed; border: 1px solid #b4c9b6; border-radius: 6px; touch-action: none; }
+  .touch-movement button:first-child { grid-column: 2; }
+  .touch-movement button:nth-child(2) { grid-column: 1; grid-row: 2; }
+}
+@media(max-width: 500px) {
+  .showroom-tools, .showroom-footer { inset-inline: 7px; }
+  .camera-controls button { font-size: 12px; padding-inline: 6px; }
+  .camera-controls button[aria-pressed=false] span { display: none; }
+  .expanded-estimate { display: none; }
+  .showroom-viewport:is(:fullscreen, .is-expanded) .fullscreen-button span { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+@container (max-width: 690px) {
+  .showroom-viewport:not(:fullscreen, .is-expanded) .camera-controls button[aria-pressed=false] span { display: none; }
+  .showroom-viewport:not(:fullscreen, .is-expanded) .camera-help { display: none; }
+}
+@container (max-width: 435px) {
+  .showroom-viewport:not(:fullscreen, .is-expanded) .camera-controls button span { display: none; }
+  .showroom-viewport:not(:fullscreen, .is-expanded) .camera-controls button { padding: 6px; }
+  .showroom-viewport:not(:fullscreen, .is-expanded) .placement-options { display: grid; grid-template-columns: 1fr 1fr; }
+  .showroom-viewport:not(:fullscreen, .is-expanded) .placement-options button { justify-content: center; padding-inline: 4px; }
+  .showroom-viewport:not(:fullscreen, .is-expanded) .placement-controls { padding: 4px; }
+}
+@media (max-width: 390px) {
+  .touch-movement { grid-template-columns: repeat(3, 27px); }
+  .touch-movement button { height: 29px; padding: 3px; }
+}
