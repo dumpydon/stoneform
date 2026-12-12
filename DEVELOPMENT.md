@@ -73,7 +73,3 @@ Open the studio at http://127.0.0.1:5173. **View sample in 3D** opens a measured
 The sample price book uses gross countertop area, including the space occupied by a sink or cooktop cutout. Base rates cover material and standard fabrication. Advanced contours update the measured area and edge lengths. Exposed edge upgrades are measured in linear feet. Corner, contour, and cutout fabrication are priced per item. Each billable quantity is rounded to two decimal places. The total adds the displayed line amounts.
 
 The [Home Depot countertop guide](https://www.homedepot.com/services/c/cost-install-countertops/6228e49a9/), [Granite Mill’s rate sheet](https://206granite.com/express-pricing/), and [Top Masters’ pricing calculator](https://www.topmastersllc.com/pricing) informed the sample rates and units. Actual slab yield, seams, installation, and local tax require a site-specific quote.
-
-### Visual assets
-
-The original local WebP images were created with built-in ImageGen. The prompts called for panoramic daylight photographs of American kitchens with Calacatta Gold, Nero Marquina, Taj Mahal, green soapstone and Carrara White islands, a portrait re-composition of the Calacatta kitchen, overhead swatches of the priced stone surfaces under neutral light, an upper-floor apartment panorama, overhead photography of a faded wool rug, an olive and copper abstract painting, and vertically grained walnut. The interactive geometry, furniture, cabinetry, controls, and pricing are implemented in code.

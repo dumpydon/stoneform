@@ -38,8 +38,6 @@ Build a tool a countertop shop could use to **draw a counter and see its price**
 
 How it looks, how it works and what else you add are your choice. The starter app saves jobs; change anything in it.
 
-**Use any AI tools you like.** We know AI can build a version of this by itself. We're interested in what you bring: what you looked into, what you decided and what you noticed. If we move forward, we'll ask you to walk us through it.
-
 ## Review StoneForm
 
 [ANSWERS.md](ANSWERS.md) has the setup steps, pricing rationale, and screenshots. After starting the app, [open the sample quote](http://localhost:5173/jobs/new?sample=1) to try a measured kitchen with a sink, cooktop, and itemized estimate.

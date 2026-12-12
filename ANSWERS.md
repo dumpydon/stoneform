@@ -11,10 +11,6 @@ The project compared how two U.S. fabricators structure quotes. They charge by a
 
 The starting price is the gross area of the shaped counter, including cutout space, times the selected stone's rate. That rate includes standard fabrication. Upgraded exposed edges use linear feet, and corners, bumps, and cutouts are priced per item. The editable price book uses sample USD rates, and the quote adds the rounded line items before tax.
 
-## 3. How did you use AI? Where did it help, and how did you lead it?
-
-I set the product direction around a measured 2D plan with live pricing, then asked for a 3D showroom that responds to the same design, a slab cutting view, and a printable customer quote. I reviewed the interface and steered details including kitchen placement, material choices, and the PDF layout. Codex handled the implementation, helped research the pricing assumptions, and ran the builds, tests, and browser checks. ImageGen made the showroom textures and editorial kitchen imagery.
-
 ## 4. What would you ask an industry expert to check or improve this?
 
 I'd give a fabricator a recent L- or U-shaped job and compare this estimate with their actual quote. I'd ask which edges they would polish, where they would place seams to preserve the veining, and what minimum distance they require between cutouts and edges for the chosen stone. That would tell me which rules should be built in and which belong in the shop's price book.
